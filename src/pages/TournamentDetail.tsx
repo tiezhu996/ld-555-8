@@ -3,6 +3,7 @@ import { BracketChart } from '../components/common/BracketChart';
 import { EmptyState } from '../components/common/EmptyState';
 import { GameTag } from '../components/common/GameTag';
 import { TeamCard } from '../components/common/TeamCard';
+import { TournamentReview } from '../components/common/TournamentReview';
 import { TournamentStatus } from '../constants/enums';
 import { useTeam } from '../hooks/useTeam';
 import { useTournament } from '../hooks/useTournament';
@@ -36,6 +37,7 @@ export function TournamentDetail() {
         <h2>对局结果</h2>
         {tournamentMatches.map((match) => <div className="timeline-item" key={match.id}>{match.teamA} vs {match.teamB}<strong>{match.score.a} : {match.score.b}</strong></div>)}
       </section>
+      <TournamentReview matches={tournamentMatches} teams={joinedTeams} players={players} />
     </div>
   );
 }
